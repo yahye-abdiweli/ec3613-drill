@@ -529,7 +529,7 @@ const DATA = (() => {
   /* the daily session */
   function begin(m, id, lv) {
     ses = {m, start: Date.now(), q: [], one: id ? {b: by(id), i: lv} : null, n: 0, ok: 0, miss: [], rounds: [], rest: 0, mark: Date.now(), nextBreak: 20 * 60, spent: 0};
-    if (!id) ses.q = shuf(due()).slice(0, m <= 10 ? 8 : 20).map(k => ({k, old: 1})); if (location.hash === "#go") step(); else location.hash = "go";
+    if (!id) ses.q = shuf(due()).sort((x, y) => S.c[x].b - S.c[y].b).slice(0, m <= 10 ? 12 : 24).map(k => ({k, old: 1})); if (location.hash === "#go") step(); else location.hash = "go";
   }
   const spend = () => { const t = Math.min(120, (Date.now() - ses.mark) / 1000); ses.mark = Date.now(); ses.spent += t; addTime(t); };
   function step() {
