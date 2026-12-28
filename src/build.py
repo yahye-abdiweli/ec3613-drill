@@ -1,7 +1,7 @@
 import base64,os,re
 here=os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 r=lambda f:open(f,encoding="utf8").read(); b=lambda f:base64.b64encode(open(f,"rb").read()).decode()
-js=r("words.js")+r("data.js").replace('if (typeof module !== "undefined") module.exports = DATA;\n','')+r("lessons.js").replace('if (typeof module !== "undefined") module.exports = LESSONS;\n',"")+r("app.js").replace("/*TEACH*/",r("teach.js")); assert "</script" not in js
+js=r("words.js")+r("data.js").replace('if (typeof module !== "undefined") module.exports = DATA;\n','')+r("lessons.js").replace('if (typeof module !== "undefined") module.exports = LESSONS;\n',"")+r("app.js").replace("/*TEACH*/",r("teach.js")).replace("/*MARK*/",r("mark.js")); assert "</script" not in js
 face=f'''@font-face{{font-family:Geist;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{b("g.woff2")}) format("woff2")}}
 @font-face{{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{b("c.woff2")}) format("woff2")}}
 '''
@@ -24,7 +24,8 @@ def page(site):
 {face}{r("style.css")}</style>
 </head>
 <body>
-<header><a href="#home" aria-label="EC3613 daily drill">EC3613<span> daily drill</span></a><nav aria-label="Main"><a href="#home">Map</a><a href="#progress">Progress</a><a href="#words">Words</a></nav></header>
+<header><a href="#home" aria-label="EC3613 daily drill">EC3613<span> daily drill</span></a><nav aria-label="Main"><a href="#home">Map</a><a href="#progress">Progress</a><a href="#words">Words</a></nav><button id="jumpto" aria-label="Jump to a block, test or word">Jump<kbd>/</kbd></button><a id="chip" class="off" href="#progress"></a></header>
+<dialog id="jump" aria-label="Jump to"><input type="text" autocomplete="off" spellcheck="false" placeholder="A block, a test or an exam word" aria-label="Search"><ul></ul></dialog>
 <main id="app"><noscript>This page needs JavaScript to run.</noscript></main>
 <script>
 {js}</script>
