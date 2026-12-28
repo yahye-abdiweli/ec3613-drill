@@ -1,7 +1,7 @@
 import base64,os,re
 here=os.path.dirname(os.path.abspath(__file__)); os.chdir(here)
 r=lambda f:open(f,encoding="utf8").read(); b=lambda f:base64.b64encode(open(f,"rb").read()).decode()
-js=r("words.js")+r("data.js").replace('if (typeof module !== "undefined") module.exports = DATA;\n','')+r("lessons.js").replace('if (typeof module !== "undefined") module.exports = LESSONS;\n',"")+r("app.js").replace("/*TEACH*/",r("teach.js")).replace("/*MARK*/",r("mark.js")); assert "</script" not in js
+js=r("words.js")+r("data.js").replace('if (typeof module !== "undefined") module.exports = DATA;\n','')+r("pages.js").replace('if (typeof module !== "undefined") module.exports = {PAGES, SPOTS, ODD};\n',"")+r("nums.js").replace('if (typeof module !== "undefined") module.exports = NUMS;\n',"")+r("app.js").replace("/*TEACH*/",r("teach.js")).replace("/*MARK*/",r("mark.js")).replace("/*LEARN*/",r("learn.js")); assert "</script" not in js
 face=f'''@font-face{{font-family:Geist;font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,{b("g.woff2")}) format("woff2")}}
 @font-face{{font-family:"Chakra Petch";font-weight:600;font-display:swap;src:url(data:font/woff2;base64,{b("c.woff2")}) format("woff2")}}
 '''
@@ -17,7 +17,7 @@ def page(site):
 <head>
 <meta charset="utf-8">
 <title>EC3613 daily drill</title>
-<meta name="claude:search" content="A daily drill for a university module on the economics of information, in a dark control-room style. A dial shows nine exam blocks and the days left, above a map of 12 topics on three coloured lines. A person picks 10 minutes, 20 minutes or an hour, plays with sliders, then does short rounds on words, numbers, building the line and finishing the exam sentence. Also has cold exam-style tests, a pass and fail table and a list of exam words in plain English.">
+<meta name="claude:search" content="A daily drill for a university module on the economics of information, in a dark control-room style. A dial shows nine exam blocks and the days left, above a map of 12 topics on three coloured lines. Each block shows a finished exam answer line by line with reasons, then takes lines away until the person writes it from blank. Also has cold exam-style tests, a pass and fail table and a list of exam words in plain English.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#070c12">
 {head}<style>

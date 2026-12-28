@@ -17,9 +17,7 @@
     e8: {6: () => ({need: [[/otherwise|could|would|\w.d\b|pretend|instead|switch|mimic|buy (l\b|low|the (low|cheap))/i, "Say what experts would do if he left them nothing."], [/\bl\b|low|cheap|novice/i, "Name the product they'd switch to."], [/surplus|keep|rent|better|something|left|leaves?|gain|cheaper/i, "Say what they'd get from it."]], bad: [[/novices?[^.]*\bbuy (h\b|high)/i, "It's the experts who are tempted, not the novices."], [/buy nothing/i, "They'd still buy. Which one?"]], model: "Otherwise experts would buy L, which would leave them some surplus. That surplus is their information rent."})},
     e9: {6: () => ({need: [[/less (attractive|tempting|appealing|desirable)|unattractive|tempt|pretend|switch|mimic|not (want|buy|choose)|n.?t (want|buy|choose)|stop|deter|discourag/i, "Say what it does to the high types."], [/high/i, "Say which type he's worried about."]], bad: [[/low types? (?:(?!less|not|n.?t)[^.])*\b(switch|move) to/i, "It's the high types he's worried about."]], model: "It makes the basic package less attractive to high types, so he can leave them less information rent."})}};
   const sayQ = (id, i, q) => Object.assign({k: "s", q: q.q}, SAYS[id][i](q));
-  /* which lesson questions teach each part */
-  const TEACHES = {e1: [[5, 6], [7, 8], [2, 3, 4], [9], [10]], e2: [[0], [6], [3, 4, 5], [2, 8]], e3: [[1, 4], [5], [6, 7], [8, 9], [10], [11, 13]], e4: [[4], [1, 3], [1, 7], [2, 8], [9]], e5: [[6], [2, 5], [2, 9], [8], [9], [5, 11]], e6: [[7], [8, 9], [10, 12, 13], [14], [16, 18], [19], [2, 17, 20]], e7: [[2], [3, 4, 5], [6, 8], [10, 11], [12], [13, 14]], e8: [[0], [1, 2, 5], [4, 7], [8], [9], [10], [3, 12]], e9: [[3], [0, 3], [7], [8, 9], [10], [11, 12], [5, 13]]};
-  const fixes = id => (S.learn[id]?.x || "").split(",").filter(Boolean).map(Number), fixSteps = id => [...new Set(fixes(id).flatMap(i => TEACHES[id]?.[i] || []))].sort((a, b) => a - b);
+  const fixes = id => (S.learn[id]?.x || "").split(",").filter(Boolean).map(Number), fixSteps = fixes;
 
   /* one typed answer against one part. {ok, msg} */
   function grade(id, i, q, a) {
