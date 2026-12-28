@@ -80,8 +80,8 @@
     }
     function start(k) {
       if (k === 0) return watch(); const all = b.boss(R).parts.map((_, i) => i), first = all.filter(i => i % 2), other = all.filter(i => i % 2 === 0);
-      if (k === 1) return run(first, {typed: false, whys: true, key: "l", name: `${b.tag}, fill the gaps`}, () => { pause(2); });
-      run(other, {typed: true, whys: true, key: "l", name: `${b.tag}, the other gaps`}, (log, n) => { learnPut(id, {d: S.learn[id]?.d || today(), p: 0}); note("lesson", `EC3613 ${b.tag} lesson, ${short(today())}: finished. Last part ${log.slice(0, n).filter(x => x).length} of ${n} right first time`);
+      if (k === 1) return run(first, {typed: false, whys: true, key: "g", name: `${b.tag}, fill the gaps`}, (log, n) => { note("lesson", `EC3613 ${b.tag} lesson, part 2 of 3 done, ${short(today())}: ${log.slice(0, n).filter(x => x).length} of ${n} right first time`); slips.length = 0; pause(2); });
+      run(other, {typed: true, whys: true, key: "g", name: `${b.tag}, the other gaps`}, (log, n) => { learnPut(id, {d: S.learn[id]?.d || today(), p: 0}); note("lesson", `EC3613 ${b.tag} lesson, ${short(today())}: finished. Part 3: ${log.slice(0, n).filter(x => x).length} of ${n} right first time`);
         paint(`<section class="card wide ${colour(id)}"><p class="where">${b.tag} ${b.name}</p><h1>You've done every line</h1><p class="lead">You had help, so it doesn't prove anything yet. Take a break, then write the whole page from blank. The paper test counts from tomorrow.</p>${goalLine()}${missed()}<div class="tests"><a class="btn" href="#redo/${id}">Write it from blank</a><a class="btn alt" href="#home">Later</a></div></section>`); });
     }
     start(partOf(id));
