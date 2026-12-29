@@ -2,7 +2,7 @@
   /* reads a typed line like ½√w_H + 1/2√wL - 5 >= 0 and works it out at several points, so any correct version passes */
   const GLY = {"½": .5, "¼": .25, "¾": .75, "⅓": 1 / 3, "⅔": 2 / 3, "⅕": .2, "⅖": .4}, flat = v => v.replace(/_/g, "").toLowerCase().replace("λ", "l@").replace("μ", "m@");
   function parse(src, vars) {
-    let t = src.toLowerCase().replace(/lambda|λ/g, "l@").replace(/mu(?=_?\d)|μ|µ/g, "m@").replace(/sqrt|root/g, "√").replace(/[\s_]/g, "").replace(/>=|=>|⩾/g, "≥").replace(/<=|=<|⩽/g, "≤").replace(/[−–—]/g, "-").replace(/[·⋅×]/g, "*").replace(/²/g, "^2").replace(/£/g, "").replace(/[₀-₉]/g, c => "0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(c)]).replace(/ₕ/g, "h").replace(/ₗ/g, "l").replace(/(\d),(?=\d{3})/g, "$1");
+    let t = src.toLowerCase().replace(/lambda|λ/g, "l@").replace(/mu(?=_?\d)|μ|µ/g, "m@").replace(/sqrt|root/g, "√").replace(/['’`]/g, "′").replace(/u-?bar/g, "ū").replace(/[\s_]/g, "").replace(/>=|=>|⩾/g, "≥").replace(/<=|=<|⩽/g, "≤").replace(/[−–—]/g, "-").replace(/[·⋅×]/g, "*").replace(/²/g, "^2").replace(/£/g, "").replace(/[₀-₉]/g, c => "0123456789"["₀₁₂₃₄₅₆₇₈₉".indexOf(c)]).replace(/ₕ/g, "h").replace(/ₗ/g, "l").replace(/(\d),(?=\d{3})/g, "$1");
     const V = vars.map(v => [flat(v), v]).sort((a, b) => b[0].length - a[0].length); if (!V.some(v => v[0].includes("x"))) t = t.replace(/x/g, "*");
     const rels = t.match(/[≥≤=<>]/g) || []; if (rels.length > 1) return {err: "Use only one of ≥, ≤ or =."};
     const side = u => { let i = 0; if (!u) throw 1;
@@ -13,7 +13,7 @@
       const f = sum(); if (i < u.length) throw 1; return f; };
     try { if (!rels.length) return {rel: "", f: side(t)}; const [a, b] = t.split(/[≥≤=<>]/), A = side(a), B = side(b), up = "≤<".includes(rels[0]); return {rel: rels[0], f: up ? e => B(e) - A(e) : e => A(e) - B(e), lhs: A}; } catch (e) { return {err: "I can't read that yet. Check for a missing piece, or use the buttons."}; }
   }
-  const PTS = [[7.3, 2.1, 5.7, 1.3, 2.2, .6], [31.2, 11.9, 3.4, 8.8, 5.1, 3.9], [53.6, 4.7, 17.1, 2.9, .8, 7.7], [90.1, 40.3, 6.6, 12.2, 9.4, 1.9], [14.8, 26.5, 9.2, 33.7, 4.3, 12.6], [2.6, .9, 1.7, .4, 6.2, 5.3]];
+  const PTS = [[7.3, 2.1, 5.7, 1.3, 2.2, .6, 3.7, 1.9, .3], [31.2, 11.9, 3.4, 8.8, 5.1, 3.9, 1.2, 6.1, 2.7], [53.6, 4.7, 17.1, 2.9, .8, 7.7, 5.9, .7, 4.4], [90.1, 40.3, 6.6, 12.2, 9.4, 1.9, 2.3, 7.9, 1.1], [14.8, 26.5, 9.2, 33.7, 4.3, 12.6, 8.3, 2.9, 5.2], [2.6, .9, 1.7, .4, 6.2, 5.3, .5, 4.1, 3.3]];
   const ratio = (f, g, vars) => { let r = null; for (const p of PTS) { const e = {}; vars.forEach((v, i) => e[v] = p[i]); const a = f(e), b = g(e); if (!isFinite(a) || !isFinite(b)) continue; if (Math.abs(b) < 1e-7) { if (Math.abs(a) > 1e-6) return null; continue; } const k = a / b; if (r === null) r = k; else if (Math.abs(k - r) > 1e-5 * Math.max(1, Math.abs(r))) return null; } return r && Math.abs(r) > 1e-9 ? r : null; };
   /* {ok} or {ok:false, msg} for a typed line against the target and the slips we expect */
   function judge(src, q) {
@@ -32,7 +32,7 @@
 
   /* one typed line, with buttons for the symbols and a live preview */
   function lineBox(el, q, title, go, label) {
-        const coarse = matchMedia("(pointer:coarse)").matches, rel = /[≥≤]/.test(q.a), keys = [...(q.v.length ? q.v : []), ...(/√/.test(q.a) || /^[wt]/.test(q.v[0]) ? ["√"] : []), ...(/[½¼¾]/.test(q.a) ? (/[¼¾]/.test(q.a) || /^t_[HL]$/.test(q.v[0]) ? ["½", "¼", "¾"] : ["½"]) : []), "+", "−", ...(/\(/.test(q.a) ? ["(", ")"] : []), "≥", "≤", "="], dig = coarse ? [..."1234567890"] : [];
+        const coarse = matchMedia("(pointer:coarse)").matches, rel = /[≥≤]/.test(q.a), keys = [...(q.v.length ? q.v : []), ...(/√/.test(q.a) || /^[wt]/.test(q.v[0]) ? ["√"] : []), ...(/[½¼¾]/.test(q.a) ? (/[¼¾]/.test(q.a) || /^t_[HL]$/.test(q.v[0]) ? ["½", "¼", "¾"] : ["½"]) : []), "+", "−", ...(/\(/.test(q.a) ? ["(", ")"] : []), ...(/\//.test(q.a) ? ["/"] : []), ...(/²/.test(q.a) ? ["²"] : []), "≥", "≤", "="], dig = coarse ? [..."1234567890"] : [];
         el.innerHTML = `<h2 class="q">${f(title)}</h2><form class="typed" novalidate><input id="ln" class="tex" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" ${coarse ? 'inputmode="none"' : ""} aria-label="Your line" placeholder="${coarse ? "Tap the pieces" : "Type it or tap the pieces"}"><button class="btn">${label}</button></form><p class="tex live" id="live" aria-hidden="true"></p><div class="keys">${keys.map(k => `<button type="button" data-k="${k}">${f(k)}</button>`).join("")}<button type="button" data-k="del" aria-label="Delete">⌫</button></div>${dig.length ? `<div class="keys">${dig.map(k => `<button type="button" data-k="${k}">${k}</button>`).join("")}</div>` : ""}`;
         const inp = $("#ln"), live = () => { $("#live").innerHTML = inp.value ? f(inp.value.replace(/>=/g, "≥").replace(/<=/g, "≤").replace(/-/g, "−").replace(/sqrt/gi, "√").replace(/\b1\/2/g, "½").replace(/([wtPq])_?([HL])/gi, (_, a, z) => a + "_" + z.toUpperCase())) : ""; };
         if (!coarse) inp.focus({preventScroll: true}); inp.oninput = live;
