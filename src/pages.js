@@ -32,7 +32,7 @@ const PAGES = (() => {
       {nm: "Principal keeps now", show: `${v.R} − ½ × ${4 * v.a} = «${v.R - 2 * v.a}»`, wk: [`Average pay: ½ × ${4 * v.a} + ½ × 0 = «${2 * v.a}»`], why: `The agent gets ${2 * v.a} on average for work that costs him ${v.a}. The extra ${v.a} is his rent.`, w: [[v.R - 4 * v.a, `He only pays ${4 * v.a} half the time.`], [v.R - v.a, "That was before the limit on pay."], [v.R, "Take off the average pay."]]},
       {nm: "Why he's worse off", why: "He can't use a stick, so he has to use a bigger carrot."}]},
 
-  e8: {mins: 14, spot: "Two fixed products, L and H, and the seller can't tell who's an expert.", first: "PC(N): novices will buy L. Then IC(E): experts prefer H.",
+  e8: {mins: 20, spot: "Two fixed products, L and H, and the seller can't tell who's an expert.", first: "PC(N): novices will buy L. Then IC(E): experts prefer H.",
     lines: v => [
       {nm: "Full information price", show: `P_H = «${v.eH}»`, why: "If you know who they are, charge the most they'd pay.", w: [[v.nH, "That's what novices would pay for H."], [v.eL, "That's what experts would pay for L."], [v.eH - v.kH, "That's the profit. The question asks for the price."]]},
       {nm: "IC(E)", show: `${v.eH} − P_H ≥ ${v.eL} − P_L`, wk: ["Left: what an expert keeps by buying H", "Right: what an expert keeps by buying L"], why: "Nobody checks who's an expert, so they have to want H for themselves.", ask: ["Why do we need IC(E)?", ["Experts could pretend to be novices and buy L", "Novices could pretend to be experts and buy H", "Experts might decide not to buy anything"]], w: [[`${v.eH} − P_H ≥ 0`, "That only says experts will buy H. They also have to prefer it to L."], [`${v.eH} − P_H ≥ ${v.nL} − P_L`, "Both sides are about experts, so use what experts would pay for L."], [`${v.nH} − P_H ≥ ${v.nL} − P_L`, "That's the constraint for novices."]]},
@@ -42,7 +42,7 @@ const PAGES = (() => {
       {nm: "Average profit", show: `½(${v.PH} − ${v.kH}) + ½(${v.nL} − ${v.kL}) = «${N((v.a + v.b) / 2)}»`, why: "Half buy H and half buy L. Price minus cost for each.", w: [[v.a + v.b, "Halve it. Each type is half the customers."], [(v.PH + v.nL) / 2, "Take off what each product costs to make."]]},
       {nm: "Why experts keep something", why: "They always have another option: buy L and keep the difference."}]},
 
-  e9: {mins: 14, spot: "The seller also chooses the quality q, and it costs q².", first: "PC(L): low types will buy. Then IC(H): high types prefer their own.",
+  e9: {mins: 20, spot: "The seller also chooses the quality q, and it costs q².", first: "PC(L): low types will buy. Then IC(H): high types prefer their own.",
     lines: v => [
       {nm: "Full information q_L", show: `${v.l} − 2q = 0, so q_L = ${N(v.f)}`, why: `Keep adding quality until the last bit is worth exactly what it costs. It's worth ${v.l} and costs 2q.`, w: [[v.l, "The slope of q² is 2q, so halve it."], [v.h / 2, "That's the quality for high types."]]},
       {nm: "Full information t_L", show: `${v.l} × ${N(v.f)} = «${N(v.l * v.f)}»`, why: "If you know who they are, charge all it's worth to them.", w: [[v.f * v.f, "That's what it costs to make."], [v.h * v.f, "That's what it's worth to a high type."]]},
