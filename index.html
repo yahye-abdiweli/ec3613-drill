@@ -465,7 +465,7 @@ const DATA = (() => {
 const PAGES = (() => {
   const N = x => (Math.abs(x) >= 1000 ? x.toLocaleString("en-GB") : String(Math.round(x * 1000) / 1000)).replace("-", "−"), F = {"¼": .25, "½": .5, "¾": .75};
   return {
-  e5: {mins: 12, spot: "Effort can be seen, and √w means the manager hates risk.", first: "The participation constraint, with √ on every wage.",
+  e5: {mins: 18, spot: "Effort can be seen, and √w means the manager hates risk.", first: "The participation constraint, with √ on every wage.",
     lines: v => { const c = 2 * v.k, H = c * c, L = v.k * v.k; return [
       {nm: "Participation constraint", show: `½√w_H + ½√w_L − ${c} ≥ 0`, why: "How the pay feels on average, minus the effort, must be at least what he gets from saying no.", ask: ["Why is there a √ on each wage?", ["It turns the money into how it feels to him", "It turns how he feels into money", "It works out the average of the two"]], w: [[`½√w_H + ½√w_L − ${v.k} ≥ 0`, `High effort is 2, so it costs ${v.k} × 2 = ${c}.`], ["½w_H + ½w_L − " + c + " ≥ 0", "The √ is missing. He feels √w, not w."], [`√w_H + √w_L − ${c} ≥ 0`, "The halves are missing. Each profit happens half the time."], [`½√w_H + ½√w_L ≥ 0`, "The effort cost is missing."]]},
       {nm: "Wage for high effort", show: `Flat, so ‹√w = ${c}› and «w = ${H}»`, why: "Flat pay has no risk in it, so it's the cheapest way to make him feel " + c + ".", ask: ["Why pay him a flat wage?", ["He hates risk, so uneven pay would cost more", "He works harder when his pay is certain", "The owner can't tell how hard he worked"]], w: [[c, "That's how it has to feel. Square it to get the money."], [2 * c, "Square it, don't double it."], [L, "That's the wage for low effort."]]},
@@ -474,7 +474,7 @@ const PAGES = (() => {
       {nm: "Owner keeps, low effort", show: `${N(v.lo)} − ${L} = «${N(v.kl)}»`, why: `With low effort the profit is always ${N(v.lo)}.`, w: [[v.lo, "Take off the wage."], [v.lo - v.k, "Take off the wage in pounds, not how it feels."], [v.lo - H, "That's the wage for high effort. He's taking it easy here."]]},
       {nm: "Why the wage is flat", why: "One hates risk and the other doesn't mind it, so the one who doesn't mind takes all of it."}]; }},
 
-  e6: {mins: 15, spot: "Effort can't be seen, and √w means the manager hates risk.", first: "The participation constraint, then the incentive constraint.",
+  e6: {mins: 20, spot: "Effort can't be seen, and √w means the manager hates risk.", first: "The participation constraint, then the incentive constraint.",
     lines: v => { const c = 2 * v.k, L = v.k * v.k; return [
       {nm: "Participation constraint", show: `½√w_H + ½√w_L − ${c} ≥ 0`, why: "Same as when effort is seen: he has to be willing to take the job and work hard.", w: [[`½√w_H + ½√w_L − ${v.k} ≥ 0`, `High effort is 2, so it costs ${v.k} × 2 = ${c}.`], [`½w_H + ½w_L − ${c} ≥ 0`, "The √ is missing. He feels √w, not w."], [`√w_H + √w_L − ${c} ≥ 0`, "The halves are missing. Each profit happens half the time."], [`½√w_H + ½√w_L ≥ 0`, "The effort cost is missing."]]},
       {nm: "Incentive constraint", show: `½√w_H + ½√w_L − ${c} ≥ √w_L − ${v.k}`, wk: ["Left: he works hard", `Right: he takes it easy, so profit is always low and he always gets w_L`], why: "Nobody can see him slack, so working hard has to leave him at least as well off.", ask: ["Why do we need this second constraint?", ["He could take the job and then slack without being seen", "He could turn the job down and earn more elsewhere", "He has to be paid more than the owner keeps"]], w: [[`½√w_H + ½√w_L − ${c} ≥ 0`, "That's the first constraint again. The right side is what he gets from slacking."], [`½√w_H + ½√w_L − ${c} ≥ √w_L`, "Slacking costs him effort too. Take it off the right side."], [`½√w_H + ½√w_L − ${c} ≥ √w_H − ${v.k}`, "If he slacks, profit is always low, so he gets w_L."], [`½√w_H + ½√w_L − ${c} ≥ √w_L − ${c}`, `Low effort only costs ${v.k}.`]]},
@@ -484,7 +484,7 @@ const PAGES = (() => {
       {nm: "Owner keeps, low effort", show: `${N(v.lo)} − ${L} = «${N(v.kl)}»`, why: `If low effort will do, a flat wage of ${L} is enough and there's no risk to pay for.`, w: [[v.lo, "Take off the wage."], [v.lo - v.k, "Take off the wage in pounds, not how it feels."]]},
       {nm: "What hiding effort changes", why: `The average wage is ${v.pay}, against a flat ${4 * L} when effort is seen. The extra ${L} is the risk premium.`}]; }},
 
-  e7: {mins: 12, spot: "Effort can't be seen, and pay is just t with no √, so the agent is risk neutral.", first: "The participation constraint, with no √.",
+  e7: {mins: 18, spot: "Effort can't be seen, and pay is just t with no √, so the agent is risk neutral.", first: "The participation constraint, with no √.",
     lines: v => [
       {nm: "Participation constraint", show: `½t_H + ½t_L − ${v.a} ≥ 0`, why: "He's risk neutral, so pay feels like exactly what it is. No √.", ask: ["Why is there no √ here?", ["He's risk neutral, so he only cares about average pay", "The principal can't see how hard he's working", "The two payments happen equally often"]], w: [[`½√t_H + ½√t_L − ${v.a} ≥ 0`, "No √ here. Utility is t − c(e), so he's risk neutral."], [`¼t_H + ¾t_L − ${v.a} ≥ 0`, "Those are the chances if he slacks. Here he works hard."], [`t_H + t_L − ${v.a} ≥ 0`, "The halves are missing."], ["½t_H + ½t_L ≥ 0", "The effort cost is missing."]]},
       {nm: "Gap in pay", show: `t_H − t_L = «${4 * v.a}»`, wk: [`Work ≥ slack: ½t_H + ½t_L − ${v.a} ≥ ¼t_H + ¾t_L`, `Tidy up: ¼(t_H − t_L) ≥ ${v.a}`], why: "Working only raises the chance of the high payment by ¼, so the gap has to be 4 times the effort.", ask: ["Why is the gap 4 times the effort cost?", ["Hard work only raises the chance of t_H by ¼", "There are four possible payments to cover", "High revenue is worth four times as much"]], w: [[v.a, `The extra chance is only ¼, so divide ${v.a} by ¼.`], [2 * v.a, "The extra chance is ½ − ¼ = ¼, not ½."], [v.a / 4, "Divide by ¼, don't multiply by it."]]},
@@ -513,7 +513,7 @@ const PAGES = (() => {
       {nm: "Hidden types t_H", show: `${v.h} × ${N(v.H)} − ${N(v.R)} = «${N(v.h * v.H - v.R)}»`, wk: [`Rent: (${v.h} − ${v.l}) × ${N(v.q)} = «${N(v.R)}»`], why: "Charge what it's worth to them, minus the rent they could get by pretending.", w: [[v.h * v.H, "Take off the rent they could get by pretending."], [v.R, "That's the rent. Take it off what the package is worth."], [v.H * v.H, "That's what it costs to make."]]},
       {nm: "Why q_L is lowered", why: "A worse low package is less tempting, so high types can be charged more."}]},
 
-  e4: {mins: 10, spot: "Effort can be seen, and pay is just t with no √, so the agent is risk neutral.", first: "The participation constraint, with no √.",
+  e4: {mins: 15, spot: "Effort can be seen, and pay is just t with no √, so the agent is risk neutral.", first: "The participation constraint, with no √.",
     lines: v => { const c = 2 * v.k, H = F[v.p1], L = F[v.p0]; return [
       {nm: "Participation constraint", show: `${v.p1}t_H + ${v.q1}t_L − ${c} ≥ 0`, why: "Average pay, minus the effort, must be at least what he gets from saying no.", ask: ["Why is there no √ here?", ["He's risk neutral, so he only cares about average pay", "The principal can see how hard he's working", "The two results are equally likely"]], w: [[`${v.p1}t_H + ${v.q1}t_L − ${v.k} ≥ 0`, `High effort is 2, so it costs ${v.k} × 2 = ${c}.`], [`${v.p1}√t_H + ${v.q1}√t_L − ${c} ≥ 0`, "No √ here. Utility is t − c(e), so he's risk neutral."], [`${v.p1}t_H + ${v.q1}t_L ≥ 0`, "The effort cost is missing."]]},
       {nm: "Expected pay, high effort", show: `It holds exactly, so expected pay = «${c}»`, why: "Paying more than the effort costs would be wasted.", w: [[v.k, "That's the cost of low effort."], [c * c, "Don't square it. There's no √ in this one."]]},
@@ -521,7 +521,7 @@ const PAGES = (() => {
       {nm: "Principal keeps, low effort", show: `${v.p0} × ${v.h} + ${v.q0} × ${v.l} − ${v.k} = «${N(v.kl)}»`, wk: [`Average revenue: «${N(v.RL)}»`], why: `Good results come less often, but low effort only costs ${v.k}.`, w: [[v.RL, "Take off the pay."], [v.RL - c, "That's the pay for high effort."]]},
       {nm: "Which contract", why: `He compares what he keeps, not what comes in: ${N(v.kh)} against ${N(v.kl)}.`}]; }},
 
-  e1: {mins: 12, spot: "Education costs the two types different amounts, and pay jumps at y*.", first: "High types: pay with y* minus its cost is at least the pay without it.",
+  e1: {mins: 18, spot: "Education costs the two types different amounts, and pay jumps at y*.", first: "High types: pay with y* minus its cost is at least the pay without it.",
     lines: v => [
       {nm: "Highest y* for high types", show: `${v.hi} − ${v.cH}y* ≥ ${v.lo}, so y* ≤ ${N(v.top)}`, why: "They'll study only if the extra pay covers what it costs them.", w: [[v.bot, "That's the low types' number."], [v.hi / v.cH, `Only the extra pay counts: ${v.hi} − ${v.lo} = ${v.x}.`], [v.x, `Divide the extra pay by the cost of a year, ${v.cH}.`]]},
       {nm: "Lowest y* that keeps low types out", show: `${v.hi} − ${v.cL}y* ≤ ${v.lo}, so y* ≥ ${N(v.bot)}`, why: "It has to cost low types at least as much as it earns them, or they'd copy.", ask: ["Why does the sign turn round for low types?", ["We want them to choose not to study", "They earn less than high types do", "They find each year of study cheaper"]], w: [[v.top, "That's the high types' number."], [v.hi / v.cL, `Only the extra pay counts: ${v.hi} − ${v.lo} = ${v.x}.`]]},
@@ -529,14 +529,14 @@ const PAGES = (() => {
       {nm: `Who studies at y* = ${N(v.bot - 1)}`, show: `${N(v.bot - 1)} < ${N(v.bot)}, so all workers`, why: "It's cheap enough for everyone, so it tells employers nothing."},
       {nm: "Is it efficient", why: "Employers learn who is who, but nothing extra gets made and the study costs something.", ask: ["What does the signal give employers?", ["Information about who has high ability", "Workers who produce more than before", "Workers who will accept lower pay"]]}]},
 
-  e2: {mins: 10, spot: "One person with √x facing a loss. No worker and no seller choosing prices.", first: "Expected utility: √ of each amount first, then average.",
+  e2: {mins: 15, spot: "One person with √x facing a loss. No worker and no seller choosing prices.", first: "Expected utility: √ of each amount first, then average.",
     lines: v => [
       {nm: "Expected utility", show: `0.75 × √${N(v.W)} + 0.25 × √${N(v.C)} = ‹${N(v.m * 100)}›`, wk: [`√${N(v.W)} = ‹${N(v.a * 100)}› and √${N(v.C)} = ‹${N(v.b * 100)}›`], why: "Turn each amount into a feeling first, then average using the chances.", ask: ["Why take the √ before averaging?", ["They feel each outcome, and then you average feelings", "It makes the numbers smaller and easier to add up", "The insurance company works in square roots"]], w: [[Math.sqrt(.75 * v.W + .25 * v.C), "You averaged the money first. Take each √ first."], [(v.a + v.b) * 50, "The chances are 75% and 25%, not half and half."]]},
       {nm: "Expected payout", show: `0.25 × ${N(v.L)} = «${N(v.L / 4)}»`, why: "What the insurer pays out on average. This one is money, so no √.", w: [[v.L, "It only happens 25% of the time."], [v.L * .75, "That's the chance of no loss."]]},
       {nm: "Most they'd pay", show: `√(${N(v.W)} − P) = ${N(v.m * 100)}, so P = ${N(v.W)} − ${N(v.m * v.m * 10000)} = «${N(v.W - v.m * v.m * 10000)}»`, wk: [`A certain «${N(v.m * v.m * 10000)}» feels the same as the risk, because ${N(v.m * 100)}² = ${N(v.m * v.m * 10000)}`], why: "Paying P makes everything certain. The most they'd pay leaves them feeling exactly as they do with the risk.", ask: ["What does paying P buy them?", ["A certain amount instead of a risk", "A bigger amount of money on average", "A smaller chance of losing the flat"]], w: [[v.m * v.m * 10000, `That's the certain amount they'd accept. Take it off ${N(v.W)}.`], [v.L / 4, "That's the expected payout. They'd pay more than that."], [v.a * 100 - v.m * 100, "That's in feelings. Turn the feeling back into money first."]]},
       {nm: "Why it's more than the payout", why: "The extra is what they'd pay just to stop worrying about the risk."}]},
 
-  e3: {mins: 14, spot: "Choose x_1 and x_2 with a budget, and neither can go below 0.", first: "The Lagrangean: what they want, plus a multiplier times each limit.",
+  e3: {mins: 20, spot: "Choose x_1 and x_2 with a budget, and neither can go below 0.", first: "The Lagrangean: what they want, plus a multiplier times each limit.",
     lines: v => [
       {nm: "Lagrangean", show: `L = ${v.a}x_1 + ${v.b}x_2 + λ(${v.m} − x_1 − x_2) + μ_1x_1 + μ_2x_2`, why: "What they want, plus a multiplier times each limit written as something ≥ 0.", ask: [`Why is it ${v.m} − x_1 − x_2 and not the other way round?`, ["Every limit is written as something ≥ 0", "The budget is always written first", "Spending has to be taken off utility"]], w: [[`L = ${v.a}x_1 + ${v.b}x_2 + λ(x_1 + x_2 − ${v.m}) + μ_1x_1 + μ_2x_2`, `The budget is the wrong way round. Write money left: ${v.m} − x_1 − x_2.`], [`L = ${v.a}x_1 + ${v.b}x_2 + λ(${v.m} − x_1 − x_2) − μ_1x_1 − μ_2x_2`, "The μ terms are added, because x ≥ 0 is already the right way round."], [`L = ${v.a}x_1 + ${v.b}x_2 + λ(${v.m} − x_1 − x_2)`, "The two μ terms are missing. Neither good can go below 0."]]},
       {nm: "Condition for x_1", show: `${v.a} − λ + μ_1 = 0`, why: "Go through L and pick out what's stuck to each x_1.", w: [[`${v.a} − λ = 0`, "Add μ_1. It's stuck to an x_1 too."], [`${v.a} + λ + μ_1 = 0`, "x_1 has a minus in the budget bracket, so it's −λ."], [`${v.b} − λ + μ_2 = 0`, "That's the condition for x_2."]]},
@@ -594,6 +594,80 @@ const ODD = (() => {
 })();
 /* how each block is taught. i = the idea, r = the stages [name, how many lines], s = one per line {h: hint, g: the line in general, n: extra working in numbers, p: slide page}, t = one change [question, options (first is right), why] */
 const STORY = {
+  e1: {src: "01 EC3613 Lecture 2 - Asymmetric Information in the Market II.pdf",
+    i: ["Employers can't tell strong workers from weak ones, so they'd pay everyone something in between. Strong workers want to prove they're strong. Just saying it is no use, because anyone can say it. They need something that's cheap for them and expensive for everyone else. Here that's education.", "Employers pay more to anyone who reaches a level called y*. If y* is set right, it's worth it for high types and not for low types. So the choice itself shows who is who. That's a signal, even if they learn nothing useful."],
+    r: [["High types", 1], ["Low types", 1], ["Who studies", 2], ["Is it worth it", 1]],
+    s: () => [
+      {h: "If they reach y*, they get the high pay but have to pay for the study. If they don't, they get the low pay. When is the first one at least as good?", g: "y* ≤ (extra pay) ÷ (what one unit costs a high type)", p: 11},
+      {h: "Make the same comparison with the low type's cost. This time you want them to be better off not studying.", g: "y* ≥ (extra pay) ÷ (what one unit costs a low type)", p: 12},
+      {h: "Compare it with your two answers. Is it low enough for high types? Is it high enough to keep low types out?", g: "Between the two numbers, only high types study. That's a separating equilibrium.", p: 13},
+      {h: "Compare it with the smaller of your two answers. Does it still put low types off?", g: "Below both numbers, everyone studies, so it tells employers nothing.", p: 10},
+      {h: "Does studying make anyone produce more here? Does it cost anything?", g: "", p: 14}],
+    t: ["Study now costs <b>high types half as much</b>. It costs low types the same as before. What happens to the highest y* that high types will meet?", ["It doubles", "It halves", "It stays the same", "It drops to the low types' number"], "It's the extra pay divided by their cost. Halve the cost and they'll go up to twice as much. The low types' number doesn't move, so more values of y* now work."]},
+  e2: {src: "01 EC3613 Lecture 3 - Uncertainty and Risk Aversion.pdf",
+    i: ["Someone is well off, but there's a chance they lose a big part of it. They hate risk: losing a pound hurts more than gaining one helps. That's what the √ tells you.", "Insurance swaps a risky amount for a certain one. The insurer only cares about the average payout. The person cares about how the risk feels, so they'd pay more than the average payout to get rid of it. This block works out how much more."],
+    r: [["How the risk feels", 1], ["The average payout", 1], ["What they'd pay", 1], ["Explain it", 1]],
+    s: () => [
+      {h: "Take the √ of each amount first. That's how each one feels. Then average the two feelings using the chances.", g: "E(U) = Pr(X_1) × U(X_1) + Pr(X_2) × U(X_2)", p: 19},
+      {h: "The insurer counts pounds, so there's no √ here. How big is the loss, and how often does it happen?", g: "Expected payout = chance of the loss × size of the loss", p: 27},
+      {h: "Find the certain amount that feels exactly like the risk. You already have the feeling, so square it. Then see how far below full wealth that is.", g: "U(wealth − P) = expected utility", p: 27},
+      {h: "They'd pay more than the average payout. What is it about this person that makes them pay extra?", g: "", p: 28}],
+    t: ["The loss becomes <b>more likely</b>, but its size stays the same. What happens to the expected payout and to the most they'd pay?", ["Both go up", "Only the expected payout goes up", "Only the most they'd pay goes up", "Neither one changes"], "The loss happens more often, so the average payout is bigger. The risk also feels worse, so they'd pay more to get rid of it."]},
+  e3: {src: "06 EC3613 Steps - Inequality-constrained maximisation.pdf",
+    i: ["Someone has a budget and two goods to spend it on. Here both goods cost the same, and each one always gives the same extra utility. So you can guess the answer: spend everything on the better one.", "Kuhn-Tucker is how you prove it. Each limit gets a multiplier, which works like a price tag on that limit. If a limit isn't in the way, its tag is 0. If it is in the way, its tag can be above 0. You try each case and throw out any that needs a negative tag."],
+    r: [["Set up", 1], ["Differentiate", 1], ["Try one case", 2], ["Try the next case", 1], ["Give the answer", 1]],
+    s: () => [
+      {h: "Start with the utility. Then add a multiplier times each limit, with every limit written as something ≥ 0. There are three limits: the budget, and one for each good.", g: "L = u(x_1, x_2) + λ(m − x_1 − x_2) + μ_1x_1 + μ_2x_2", p: 1},
+      {h: "Go through L and find every term with x_1 in it. Write down what's stuck to each one, with its sign.", g: "(utility from one more x_1) − λ + μ_1 = 0", p: 1},
+      {h: "They buy some of good 2, so its limit isn't in the way. What does that make μ_2? Then use the condition for x_2.", g: "x_2 > 0 means μ_2 = 0", p: 1},
+      {h: "Put your λ into the condition for x_1 and solve for μ_1. Then look at its sign. Is that allowed?", g: "Every μ has to be ≥ 0. If one isn't, throw the case out.", p: 1},
+      {h: "It's the same steps the other way round. They buy some of good 1, so which μ is 0?", g: "x_1 > 0 means μ_1 = 0", p: 1},
+      {h: "λ is above 0. What does that tell you about the budget? So how much of good 1 do they buy?", g: "λ > 0 means the budget binds, so all the money is spent.", p: 1}],
+    t: ["The <b>budget doubles</b>. What happens to λ?", ["It stays the same", "It doubles", "It halves", "It becomes 0"], "λ is what one more pound is worth. A pound still buys one more of good 1, and that still gives the same utility. They buy twice as much, but λ doesn't move."]},
+  e4: {src: "01 EC3613 Lecture 5 - Principal-Agent Model (Symmetric Info) II.pdf",
+    i: ["A principal hires an agent. Think of a landowner and a farmer. The harvest depends on how hard the farmer works, and on luck. Here the landowner can see the work, so he just writes the effort into the contract.", "This agent doesn't mind risk, so there's no √. He only cares that his average pay covers his effort. So the principal pays exactly that, works out what he keeps with high effort and with low effort, and picks the bigger one."],
+    r: [["Get him to say yes", 2], ["What the principal keeps", 2], ["Choose", 1]],
+    s: () => [
+      {h: "Average the two payments using the chances for high effort. Take off what high effort costs him. Check his utility: is there a √ in it?", g: "p_1t_H + (1 − p_1)t_L − c(e_H) ≥ ū", p: 11},
+      {h: "Would the principal ever pay more than he has to? If not, what does the average pay come to?", g: "It binds, so average pay = c(e_H) + ū", p: 27},
+      {h: "Average the revenue using the chances for high effort. Then take off the average pay.", g: "p_1q_H + (1 − p_1)q_L − (average pay for high effort)", p: 24},
+      {h: "Do the same again, with the chances and the effort cost for low effort.", g: "p_0q_H + (1 − p_0)q_L − (average pay for low effort)", p: 24},
+      {h: "Put your last two answers side by side. Which one would the principal rather have?", g: "High effort is best if (p_1 − p_0)(q_H − q_L) ≥ the extra pay", p: 25}],
+    t: ["The <b>high revenue gets bigger</b>. Nothing else changes. What happens to the average pay for high effort?", ["It stays the same", "It goes up by the same amount", "It goes up, but by less", "It goes down"], "Pay only has to cover his effort and what he'd get from saying no. Neither has changed, so the principal keeps all the extra revenue."]},
+  e5: {src: "01 EC3613 Lecture 5 - Principal-Agent Model (Symmetric Info) II.pdf",
+    i: ["The owner can see how hard the manager works, so he can simply ask for high effort. The only question is how to pay for it.", "This manager hates risk. That's what the √ tells you. If his pay went up and down with profit, he'd want extra to put up with it. The owner doesn't mind risk. So the cheapest deal is a flat wage. The owner takes all the ups and downs, and the manager gets the same whatever happens."],
+    r: [["Get him to say yes", 1], ["Find the wages", 2], ["What the owner keeps", 2], ["Explain it", 1]],
+    s: () => [
+      {h: "How does the pay feel on average? Use √ on each wage. Then take off what high effort costs him. It has to be at least as good as saying no.", g: "p_1u(t_H) + (1 − p_1)u(t_L) − ae_H ≥ ū", p: 11},
+      {h: "A flat wage means both wages are the same, so only √w is left. What does it have to equal? Then turn that feeling back into pounds.", g: "u(t) = ū + ae_H", p: 15},
+      {h: "It's the same step, using the cost of low effort.", g: "u(t) = ū + ae_L", p: 22},
+      {h: "Average the profit first. Then take off the wage in pounds, not the effort cost.", g: "p_1q_H + (1 − p_1)q_L − (wage for high effort)", p: 24},
+      {h: "What is profit when effort is low? Take off the low-effort wage in pounds, not the effort cost.", g: "(average profit with low effort) − (wage for low effort)", p: 24},
+      {h: "Who minds risk here, and who doesn't?", g: "", p: 26}],
+    t: ["High effort now brings high profit <b>less often</b> than before. Effort costs are the same, and the owner still wants high effort. What happens to the wage for high effort?", ["It stays the same", "It goes up", "It goes down", "It stops being flat"], "The wage is flat, so it doesn't depend on profit or its chances. It only has to cover his effort. The owner just keeps less on average."]},
+  e6: {src: "01 EC3613 Lecture 6 - Principal-Agent Model (Asymmetric Info) I.pdf",
+    i: ["It's the same manager as E5, but now the owner can't see how hard he works. With flat pay the manager gets the same either way, so he takes it easy.", "So pay has to depend on something the owner can see, which is profit. High profit pays more, and that makes hard work worth it. But this manager hates risk, so he wants extra for pay that goes up and down. That extra is the risk premium. It's what not seeing effort costs the owner."],
+    r: [["Write the constraints", 2], ["Find the wages", 2], ["What the owner keeps", 2], ["Explain it", 1]],
+    s: () => [
+      {h: "How does the pay feel on average if he works hard? Then take off what hard work costs him. It has to be at least as good as saying no.", g: "p_1u(t_H) + (1 − p_1)u(t_L) − c(e_H) ≥ ū", p: 14},
+      {h: "What is he left with if he works hard? What is he left with if he slacks? If he slacks, profit is always low, so which wage does he get?", g: "p_1u(t_H) + (1 − p_1)u(t_L) − c(e_H) ≥ p_0u(t_H) + (1 − p_0)u(t_L) − c(e_L)", p: 15},
+      {h: "Both constraints hold exactly, and their left sides are the same. So what does the right side of the second one have to equal? Solve for √w_L, then square it.", g: "PC and IC both bind", p: 22},
+      {h: "Put your √w_L into the participation constraint. What does √w_H have to be? Then square it.", g: "Two equations, two unknowns: solve PC and IC together", p: 22},
+      {h: "Average the two wages in pounds. Then take that off the average profit.", g: "(average profit) − (p_1t_H + (1 − p_1)t_L)", p: 13},
+      {h: "He doesn't need a reward for low effort, so a flat wage will do. What does it have to be? Take that wage off the profit, not the effort cost.", g: "Flat wage with u(t) = ū + c(e_L)", p: 25},
+      {h: "Compare the average wage here with the flat wage you'd pay if you could see effort. Why is it higher?", g: "", p: 28}],
+    t: ["Saying no is now worth <b>1 utility</b> to the manager, not 0. The owner still wants high effort. What happens to the <b>gap</b> between √w_H and √w_L?", ["It stays the same", "It gets bigger by 1", "It gets smaller by 1", "It disappears"], "Both wages have to feel 1 better, so both go up. The gap only depends on how much more high effort costs him, and that hasn't changed."]},
+  e7: {src: "01 EC3613 Lecture 7 - Principal-Agent Model (Asymmetric Info) II.pdf",
+    i: ["The principal can't see effort, but this agent doesn't mind risk. That makes it easy at first: pay a lot when revenue is high and very little when it's low. The swings don't bother him, so he needs nothing extra.", "The trouble starts when pay can't go below 0. The principal would like to charge the agent when revenue is low, and now he can't. The only thing left is a big reward for high revenue. So the agent ends up with more than his effort cost. That extra is his rent."],
+    r: [["If pay can be anything", 3], ["If pay can't go below 0", 2], ["Explain it", 1]],
+    s: () => [
+      {h: "Average the two payments using the chances for high effort. Then take off the effort cost. He doesn't mind risk, so do you need a √?", g: "p_1t_H + (1 − p_1)t_L − a ≥ ū", p: 11},
+      {h: "Working hard raises the chance of getting t_H. By how much? That share of the gap has to cover the effort.", g: "t_H − t_L ≥ a ÷ (p_1 − p_0)", p: 16},
+      {h: "On average he only has to pay for the effort. Work out the average revenue, then take that off.", g: "p_1q_H + (1 − p_1)q_L − a − ū", p: 15},
+      {h: "What's the lowest t_L can be now? The gap you found still has to be there.", g: "t_L = 0 and t_H = a ÷ (p_1 − p_0)", p: 22},
+      {h: "He only gets t_H when revenue is high. How often is that? Take the average pay off the average revenue.", g: "(average revenue) − p_1t_H", p: 23},
+      {h: "What would the principal like to do when revenue is low? Why can't he?", g: "", p: 23}],
+    t: ["Pay can't go below 0. Slacking now gives high revenue <b>more often</b> than before, but still less often than working. What happens to t_H?", ["It goes up", "It goes down", "It stays the same", "It falls to 0"], "Working hard now raises the chance by less, so the gap has to be bigger to cover the same effort. t_L is stuck at 0, so t_H goes up."]},
   e8: {src: "Lecture8.pdf",
     i: ["A shop sells two versions of something, a basic one (L) and a top one (H). Experts care about quality and would pay far more for H. Novices would only pay a bit more. The seller knows both groups exist, but he can't tell who is who.", "If he charges each group the most they'd pay, experts notice that the basic one is a bargain for them, so they buy that. He has to make H cheap enough that experts choose it themselves. That discount is what not knowing costs him."],
     r: [["If he could tell", 1], ["What could go wrong", 1], ["Set the prices", 2], ["Count it up", 2], ["Explain it", 1]],
