@@ -62,21 +62,22 @@ const STEPS = (() => {
         {q: `High effort brings in <b>${P + 20}</b> or <b>${P - 20}</b>, half the time each. What does the owner keep on average with the flat wage?`, a: P - k * k, s: [[P - k, "You took off the feeling. Take off the wage in pounds."], [(P + 20) / 2 - k * k, "You left out the low half of the profit."]], h: `Average the profit first: ${P}. Then take off the wage.`, y: ""}],
       m: [["He has to say yes", `½√w_H + ½√w_L − ${k} ≥ 0`], ["Flat pay is cheapest", `√w = ${k}, so w = ${k * k}`], ["What the owner keeps", `${P} − ${k * k} = ${P - k * k}`]],
       w: ["Why is the best wage flat?", "The manager is risk averse, so he'd need extra pay to take on risk. The owner is risk neutral, so he takes it."]}; },
-    e6: r => { const k = r.of([2, 3, 4]), wl = k * k, wh = 9 * k * k, fl = 4 * k * k; return {
-      open: `It's the same manager, but now the owner <b>can't see</b> how hard he works. Working hard costs him ${2 * k} and slacking costs him ${k}. If he slacks, profit is always low.`,
-      t: [["", "Works hard", "Slacks"], [["Effort costs him", 2 * k, k], [`Left with, if pay is a flat ${fl}`, c(1, F(0)), c(2, F(k))]]],
+    e6: r => { const cL = r.i(2, 5), dd = r.i(1, 3), c = cL + dd, uH = c + dd, wl = cL * cL, wh = uH * uH, fl = c * c; return {
+      open: `It's the same manager, but now the owner <b>can't see</b> how hard he works. Working hard costs him ${c} and slacking costs him ${cL}. If he slacks, profit is always low.`,
+      t: [["", "Works hard", "Slacks"], [["Effort costs him", c, cL], [`Left with, if pay is a flat ${fl}`, {k: 1, v: F(0)}, {k: 2, v: F(dd)}]]],
       q: [
-        {q: `The owner offers a flat wage of <b>${fl}</b>. How does that feel?`, a: 2 * k, s: [[fl, "That's the money. Take the √."]], h: `√${fl}`, y: ""},
-        {q: "He works <b>hard</b>. What is he left with?", a: 0, h: `The pay feels like ${2 * k}, and hard work costs him ${2 * k}.`, y: ""},
-        {q: "He <b>slacks</b> and still gets the flat wage. What is he left with?", a: k, s: [[0, "That's if he works hard."]], h: `The pay still feels like ${2 * k}, but slacking only costs ${k}.`, y: "So with flat pay he slacks, and nobody can tell."},
+        {q: `The owner offers a flat wage of <b>${fl}</b>. How does that feel?`, a: c, s: [[fl, "That's the money. Take the √."]], h: `√${fl}`, y: ""},
+        {q: "He works <b>hard</b>. What is he left with?", a: 0, h: `The pay feels like ${c}, and hard work costs him ${c}.`, y: ""},
+        {q: "He <b>slacks</b> and still gets the flat wage. What is he left with?", a: dd, s: [[0, "That's if he works hard."]], h: `The pay still feels like ${c}, but slacking only costs ${cL}.`, y: "So with flat pay he slacks, and nobody can tell."},
         {q: "So what should his pay depend on?", o: ["Profit, because the owner can see it", "Effort, because that's what matters", "Nothing, just pay him more"], h: "What can the owner actually see?", y: "High profit pays w_H and low profit pays w_L."},
-        {q: `If he slacks, he always gets the low wage. The owner wants slacking to leave him with <b>0</b>. What does the low wage have to be?`, a: wl, s: [[k, "That's how it has to feel. Square it to get the wage."]], h: `Slacking costs him ${k}, so √w_L = ${k}.`, y: ""},
-        {q: `If he works hard, he gets each wage half the time. Together they have to feel like <b>${2 * k}</b> on average, and the low one feels like ${k}. How does the <b>high</b> one have to feel?`, a: 3 * k, s: [[2 * k, `Then the average would be less than ${2 * k}.`]], h: `Halfway between ${k} and what is ${2 * k}?`, y: ""},
-        {q: "So what is the high wage?", a: wh, s: [[3 * k, "That's the feeling. Square it."]], h: `${3 * k} squared.`, y: ""},
+        {q: `If he slacks, he always gets the low wage. The owner wants slacking to leave him with <b>0</b>. What does the low wage have to be?`, a: wl, s: [[cL, "That's how it has to feel. Square it to get the wage."]], h: `Slacking costs him ${cL}, so √w_L = ${cL}.`, y: ""},
+        {q: `If he works hard, he gets each wage half the time. Together they have to feel like <b>${c}</b> on average, and the low one feels like ${cL}. How does the <b>high</b> one have to feel?`, a: uH, s: [[c, `Then the average would be less than ${c}.`]], h: `Halfway between ${cL} and what is ${c}?`, y: ""},
+        {q: "So what is the high wage?", a: wh, s: [[uH, "That's the feeling. Square it."]], h: `${uH} squared.`, y: ""},
+        {q: `He now keeps <b>0</b> from working hard, <b>0</b> from slacking and <b>0</b> from saying no. What does the model say he does?`, o: ["Works hard, because a tie goes the owner's way", "Says no, because he gains nothing", "Slacks, because it's easier"], h: "Saying no gives him nothing either. When options tie, the model has him do what the owner wants.", y: "So the owner pays just enough to reach the tie. One extra penny would make him prefer hard work."},
         {q: "What does the owner pay <b>on average</b> when he works hard?", a: (wl + wh) / 2, s: [[wl + wh, "That's both wages added up. He pays each one half the time."]], h: `½ × ${wh} + ½ × ${wl}`, y: `When he could see effort, a flat ${fl} was enough. The extra ${(wl + wh) / 2 - fl} is the risk premium.`}],
-      m: [["He has to say yes", `½√w_H + ½√w_L − ${2 * k} ≥ 0`], ["Working has to beat slacking", `½√w_H + ½√w_L − ${2 * k} ≥ √w_L − ${k}`], ["The two wages", `w_L = ${wl} and w_H = ${wh}`], ["Extra for the risk", `Average wage ${(wl + wh) / 2}, against a flat ${fl}: the risk premium is ${(wl + wh) / 2 - fl}`]],
+      m: [["He has to say yes", `½√w_H + ½√w_L − ${c} ≥ 0`], ["Working has to beat slacking", `½√w_H + ½√w_L − ${c} ≥ √w_L − ${cL}`], ["The two wages", `w_L = ${wl} and w_H = ${wh}`], ["Extra for the risk", `Average wage ${(wl + wh) / 2}, against a flat ${fl}: the risk premium is ${(wl + wh) / 2 - fl}`]],
       w: ["Why does the owner pay more when he can't see effort?", "Pay has to depend on profit, and the manager is risk averse, so he must be paid a risk premium."]}; },
-    e7: r => { const a = r.of([2, 4, 6]); return {
+    e7: r => { const a = r.of([2, 4, 6, 8, 10]); return {
       open: `The agent <b>doesn't mind risk</b>, and the principal can't see his effort. Working costs the agent ${a} and slacking costs nothing. He gets a bonus when revenue is high, and 0 when it's low.`,
       t: [["", "Works", "Slacks"], [["Chance of high revenue", "½", "¼"], [`Average bonus, if it's ${2 * a}`, c(0, a), c(1, a / 2)], ["Average bonus, if it's big enough", c(4, 2 * a), a]]],
       q: [
@@ -89,7 +90,7 @@ const STEPS = (() => {
         {q: "Why can't the principal take that extra back when revenue is low?", o: ["Pay can't go below 0", "The agent hates risk", "He can see the effort"], h: "What would he have to do to the agent's pay?", y: "If he could charge the agent for low revenue, there'd be no rent."}],
       m: [["He has to say yes", `½t_H + ½t_L − ${a} ≥ 0`], ["Working has to beat slacking", `¼(t_H − t_L) ≥ ${a}, so t_H − t_L ≥ ${4 * a}`], ["Pay can't go below 0", `t_L = 0, so t_H = ${4 * a}`], ["His rent", `½ × ${4 * a} − ${a} = ${a}`]],
       w: ["Why is the principal worse off when pay can't go below 0?", "He can't punish low revenue, so he has to reward high revenue more, which leaves the agent a rent."]}; },
-    e8: r => { const [b, t, n, cl, ch] = r.of([[10, 30, 6, 2, 10], [12, 40, 8, 4, 12], [9, 25, 7, 3, 9], [15, 50, 9, 5, 14]]), g = b - n, p = t - g; return {
+    e8: r => { const n = r.i(5, 9), b = n + r.i(2, 5), t = b + 2 * r.i(6, 10), cl = r.i(2, n - 2), ch = cl + 2 * r.i(3, 5), g = b - n, p = t - g; return {
       open: "A shop sells a basic and a top version. Experts care about quality. Novices don't much. The shop can't tell who is who.",
       t: [["", "Basic", "Top"], [["Worth to an expert", b, t], ["Worth to a novice", n, "not much more"], ["Costs the shop", cl, ch], ["Price", c(0, n), c(2, p)], ["Expert is left with", c(1, g), c(2, g)]]],
       q: [
